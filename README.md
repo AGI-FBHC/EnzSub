@@ -104,6 +104,22 @@ These final checkpoints are not required by the embedding-only commands below.
 See [the reproduction guide](docs/reproduction.md) for the artifact boundary and
 expected directory layout.
 
+## FASTA inference smoke test
+
+From the repository root in the `enzsub` environment, download the ESM-2 650M
+CPT-SUB checkpoint to `checkpoints/released/06B/cpt_sub_06B.pt` with
+`hf download chaohua06/EnzSub 06B/cpt_sub_06B.pt --local-dir checkpoints/released`.
+The ESM-2 base weights are downloaded automatically on first use if needed.
+
+```bash
+smoke_dir="$(mktemp -d)"
+printf '>smoke\nACDEFGHIKLMNPQRSTVWY\n' > "$smoke_dir/input.fasta"
+python tasks/downstream/tm/generate_tm_embeddings.py --encoder-type esm2_650m --model-mode cpt_sub --checkpoint checkpoints/released/06B/cpt_sub_06B.pt --lora-rank 16 --lora-alpha 32 --fasta "smoke:$smoke_dir/input.fasta" --output-dir "$smoke_dir" --device cpu
+```
+
+The output is `$smoke_dir/smoke.pt`, a dictionary containing one 1,280-dimensional
+mean-pooled embedding keyed by `smoke`.
+
 ## Reproduce the main ESM-2 650M downstream results
 
 Run all commands from the repository root. EC is deterministic and uses the
@@ -189,7 +205,9 @@ EnzSub is maintained by **JkBai** and the **AGI&FBHC Laboratory**. Adapted
 third-party transfer code and upstream licenses are listed in
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-The manuscript citation and DOI will be added after publication. No EnzSub
-software or data license has yet been granted; source availability alone does
-not grant permission to reuse, modify, or redistribute the project. A license
-file will be added after the authors complete the licensing review.
+The manuscript citation and DOI will be added after publication.
+
+The original EnzSub software and its associated documentation are released under
+the [MIT License](LICENSE). Adapted third-party code retains the terms listed in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). For separately hosted datasets,
+embeddings, and checkpoints, see their respective artifact pages linked above.
