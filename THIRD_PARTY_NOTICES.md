@@ -12,7 +12,6 @@ to apply to the corresponding adapted files.
 
 Copies of the applicable license texts are stored under `third_party/licenses/`.
 
-The project-level license for original EnzSub code must be selected before the
-public release. Because GPL-licensed code is distributed in this repository,
-the final licensing decision should be checked for compatibility with those
-third-party terms.
+Original EnzSub software and its associated documentation are released under
+the [MIT License](LICENSE). The upstream license terms listed above continue to
+apply to the corresponding adapted files.
